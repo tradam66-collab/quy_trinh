@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Techlign - Quy trình Quản lý Máng</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.5s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen pb-20">
+
+    <header class="max-w-5xl mx-auto mt-10 mb-10 text-center px-4">
+        <div class="inline-block px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-xs font-bold mb-4 uppercase tracking-widest">
+            Hướng dẫn vận hành Nội bộ
+        </div>
+        <h1 class="text-3xl md:text-4xl font-black text-slate-900 mb-2 uppercase">Quy trình Quản lý Máng</h1>
+        <p class="text-slate-500 text-lg">Hệ thống phối hợp giữa Điều dưỡng, KTV và Bác sĩ</p>
+    </header>
+
+    <nav class="max-w-5xl mx-auto mb-8 bg-white p-2 rounded-2xl shadow-sm border border-slate-100 flex flex-wrap justify-center gap-2 sticky top-4 z-50 mx-4">
+        <button onclick="switchTab('workflow')" id="btn-workflow" class="tab-btn px-6 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-2 bg-blue-600 text-white shadow-md">
+            <i class="fa-solid fa-clock"></i> Quy trình từng bước
+        </button>
+        <button onclick="switchTab('roles')" id="btn-roles" class="tab-btn px-6 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-2 text-slate-500 hover:bg-slate-100">
+            <i class="fa-solid fa-users"></i> Phân vai trách nhiệm
+        </button>
+        <button onclick="switchTab('auto')" id="btn-auto" class="tab-btn px-6 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-2 text-slate-500 hover:bg-slate-100">
+            <i class="fa-solid fa-bell"></i> Nhắc lịch tự động
+        </button>
+        <button onclick="switchTab('summary')" id="btn-summary" class="tab-btn px-6 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-2 text-slate-500 hover:bg-slate-100">
+            <i class="fa-solid fa-layer-group"></i> Tóm tắt luồng
+        </button>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-4">
+
+        <div id="workflow" class="tab-content active space-y-6">
+            <div class="relative border-l-2 border-slate-200 ml-5 space-y-10 pb-5">
+                <div class="relative pl-10">
+                    <div class="absolute -left-[21px] top-0 w-10 h-10 rounded-full bg-slate-500 text-white flex items-center justify-center shadow-lg border-4 border-slate-50">
+                        <i class="fa-solid fa-user-check"></i>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition-all">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-[10px] font-bold px-2 py-1 rounded-full text-white bg-slate-500 uppercase">Admin/Quản lý</span>
+                            <span class="text-slate-400 text-xs font-mono tracking-tighter">BƯỚC 1</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-800 mb-1">Thiết lập nhân sự</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-3">Cập nhật danh sách nhân sự vào bảng "Danh sách nhân sự", điền đầy đủ các trường thông tin.</p>
+                        <div class="inline-flex items-center text-[10px] bg-slate-50 text-slate-500 px-2 py-1 rounded border border-slate-100 font-bold uppercase">
+                            <i class="fa-solid fa-table mr-1"></i> Bảng: Danh sách nhân sự
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative pl-10">
+                    <div class="absolute -left-[21px] top-0 w-10 h-10 rounded-full bg-blue-500 text-white flex items-center justify-center shadow-lg border-4 border-slate-50">
+                        <i class="fa-solid fa-file-invoice"></i>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition-all">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-[10px] font-bold px-2 py-1 rounded-full text-white bg-blue-500 uppercase">Điều dưỡng</span>
+                            <span class="text-slate-400 text-xs font-mono tracking-tighter">BƯỚC 2</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-800 mb-1 text-blue-700">Tiếp nhận khách hàng mới</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-3">Khi khách ký HĐ, nhập thông tin: Họ tên, Năm sinh, Mã, Cơ sở, BS PT, BS phụ trách điều trị, KTV.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <div class="inline-flex items-center text-[10px] bg-slate-50 text-slate-500 px-2 py-1 rounded border border-slate-100 font-bold uppercase">
+                                <i class="fa-solid fa-table mr-1"></i> Bảng: Danh sách KH techlign
+                            </div>
+                            <div class="inline-flex items-center text-[10px] bg-orange-50 text-orange-600 px-2 py-1 rounded border border-orange-100 italic">
+                                <i class="fa-solid fa-bell mr-1"></i> Hệ thống tự động báo cho KTV
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative pl-10">
+                    <div class="absolute -left-[21px] top-0 w-10 h-10 rounded-full bg-blue-500 text-white flex items-center justify-center shadow-lg border-4 border-slate-50">
+                        <i class="fa-solid fa-barcode"></i>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition-all">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-[10px] font-bold px-2 py-1 rounded-full text-white bg-blue-500 uppercase">Điều dưỡng</span>
+                            <span class="text-slate-400 text-xs font-mono tracking-tighter">BƯỚC 3</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-800 mb-1 text-blue-700">Quét máng & Hẹn lịch</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-3">Tạo bản ghi mới trong bảng "Quét máng". Chọn Khách hàng và Ngày hẹn tiếp theo.</p>
+                        <div class="inline-flex items-center text-[10px] bg-orange-50 text-orange-600 px-2 py-1 rounded border border-orange-100 italic">
+                            <i class="fa-solid fa-bell mr-1"></i> Tự động nhắn KTV chuẩn bị mẫu
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative pl-10">
+                    <div class="absolute -left-[21px] top-0 w-10 h-10 rounded-full bg-purple-500 text-white flex items-center justify-center shadow-lg border-4 border-slate-50">
+                        <i class="fa-solid fa-flask-vial"></i>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition-all">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-[10px] font-bold px-2 py-1 rounded-full text-white bg-purple-500 uppercase">KTV (Kỹ thuật viên)</span>
+                            <span class="text-slate-400 text-xs font-mono tracking-tighter">BƯỚC 4</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-800 mb-1 text-purple-700">Chuẩn bị mẫu & In máng</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-3">Chuẩn bị mẫu in và đánh dấu trạng thái trong bảng "Danh sách KH techlign".</p>
+                        <div class="inline-flex items-center text-[10px] bg-orange-50 text-orange-600 px-2 py-1 rounded border border-orange-100 italic">
+                            <i class="fa-solid fa-bell mr-1"></i> Tự động thông báo cho Bác sĩ
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative pl-10">
+                    <div class="absolute -left-[21px] top-0 w-10 h-10 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow-lg border-4 border-slate-50">
+                        <i class="fa-solid fa-stethoscope"></i>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition-all">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-[10px] font-bold px-2 py-1 rounded-full text-white bg-emerald-500 uppercase">Bác sĩ</span>
+                            <span class="text-slate-400 text-xs font-mono tracking-tighter">BƯỚC 5</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-800 mb-1 text-emerald-700">Set máng (BS phụ trách)</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-3">Tiến hành set máng và điền kết quả vào bảng "Set máng": Ngày set, link file set, ghi chú.</p>
+                        <div class="inline-flex items-center text-[10px] bg-orange-50 text-orange-600 px-2 py-1 rounded border border-orange-100 italic">
+                            <i class="fa-solid fa-bell mr-1"></i> Tự động báo KTV in máng
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative pl-10">
+                    <div class="absolute -left-[21px] top-0 w-10 h-10 rounded-full bg-purple-500 text-white flex items-center justify-center shadow-lg border-4 border-slate-50">
+                        <i class="fa-solid fa-print"></i>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition-all">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-[10px] font-bold px-2 py-1 rounded-full text-white bg-purple-500 uppercase">KTV (Kỹ thuật viên)</span>
+                            <span class="text-slate-400 text-xs font-mono tracking-tighter">BƯỚC 6</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-800 mb-1 text-purple-700">In máng & Bàn giao</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-3">In máng và điền thông tin bác sĩ nhận xét vào bảng "NX - Dũng điền".</p>
+                        <div class="inline-flex items-center text-[10px] bg-slate-50 text-slate-500 px-2 py-1 rounded border border-slate-100 font-bold uppercase">
+                            <i class="fa-solid fa-table mr-1"></i> Bảng: NX - Dũng điền
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative pl-10">
+                    <div class="absolute -left-[21px] top-0 w-10 h-10 rounded-full bg-blue-500 text-white flex items-center justify-center shadow-lg border-4 border-slate-50">
+                        <i class="fa-solid fa-phone-volume"></i>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition-all">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-[10px] font-bold px-2 py-1 rounded-full text-white bg-blue-500 uppercase">Điều dưỡng</span>
+                            <span class="text-slate-400 text-xs font-mono tracking-tighter">BƯỚC 7</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-800 mb-1 text-blue-700">Gọi khách nhận máng</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-3">Nhận thông báo hoàn tất và gọi điện cho khách hàng đến các cơ sở lấy máng.</p>
+                        <div class="inline-flex items-center text-[10px] bg-emerald-50 text-emerald-600 px-2 py-1 rounded border border-emerald-100 font-bold uppercase">
+                            <i class="fa-solid fa-check-double mr-1"></i> Hoàn thành quy trình
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="roles" class="tab-content grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="p-3 rounded-xl bg-blue-500 text-white shadow-lg shadow-blue-200">
+                        <i class="fa-solid fa-user-nurse"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800">Điều dưỡng</h3>
+                </div>
+                <ul class="space-y-3">
+                    <li class="flex items-start gap-2 text-sm text-slate-600">
+                        <i class="fa-solid fa-check-circle text-blue-300 mt-0.5"></i>
+                        <span>Tiếp nhận khách hàng mới & Nhập liệu</span>
+                    </li>
+                    <li class="flex items-start gap-2 text-sm text-slate-600">
+                        <i class="fa-solid fa-check-circle text-blue-300 mt-0.5"></i>
+                        <span>Quét máng & Lên lịch hẹn</span>
+                    </li>
+                    <li class="flex items-start gap-2 text-sm text-slate-600">
+                        <i class="fa-solid fa-check-circle text-blue-300 mt-0.5"></i>
+                        <span>Gọi khách nhận máng khi có thông báo</span>
+                    </li>
+                    <li class="flex items-start gap-2 text-sm text-blue-700 font-semibold bg-blue-50 p-2 rounded-lg border border-blue-100">
+                        <i class="fa-solid fa-clock text-blue-500 mt-0.5"></i>
+                        <span>Kiểm tra & Gọi xác nhận lịch hẹn (11h hàng ngày)</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="p-3 rounded-xl bg-purple-500 text-white shadow-lg shadow-purple-200">
+                        <i class="fa-solid fa-flask"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800">KTV (Kỹ thuật viên)</h3>
+                </div>
+                <ul class="space-y-3">
+                    <li class="flex items-start gap-2 text-sm text-slate-600">
+                        <i class="fa-solid fa-check-circle text-purple-300 mt-0.5"></i>
+                        <span>Chuẩn bị mẫu in & Cập nhật trạng thái</span>
+                    </li>
+                    <li class="flex items-start gap-2 text-sm text-slate-600">
+                        <i class="fa-solid fa-check-circle text-purple-300 mt-0.5"></i>
+                        <span>Tiến hành in máng khi bác sĩ hoàn tất set</span>
+                    </li>
+                    <li class="flex items-start gap-2 text-sm text-slate-600">
+                        <i class="fa-solid fa-check-circle text-purple-300 mt-0.5"></i>
+                        <span>Ghi nhận nhận xét của bác sĩ (Bảng NX)</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="p-3 rounded-xl bg-emerald-500 text-white shadow-lg shadow-emerald-200">
+                        <i class="fa-solid fa-user-doctor"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800">Bác sĩ</h3>
+                </div>
+                <ul class="space-y-3">
+                    <li class="flex items-start gap-2 text-sm text-slate-600">
+                        <i class="fa-solid fa-check-circle text-emerald-300 mt-0.5"></i>
+                        <span>Tiến hành set máng (ngay khi KTV báo có mẫu)</span>
+                    </li>
+                    <li class="flex items-start gap-2 text-sm text-slate-600">
+                        <i class="fa-solid fa-check-circle text-emerald-300 mt-0.5"></i>
+                        <span>Điền thông tin kết quả set: link file, ghi chú</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="auto" class="tab-content space-y-4">
+            <div class="bg-orange-50 border border-orange-100 p-6 rounded-2xl mb-6">
+                <h3 class="text-orange-800 font-bold mb-2 flex items-center gap-2 text-lg">
+                    <i class="fa-solid fa-bolt animate-pulse"></i> Hệ thống Tự động
+                </h3>
+                <p class="text-orange-700 text-sm">
+                    Các tác vụ thông báo và nhắc nhở được tự động hóa để đảm bảo quy trình không bị gián đoạn.
+                </p>
+            </div>
+            <div class="grid gap-3">
+                <div class="flex items-center gap-4 bg-white p-4 rounded-xl shadow-sm border border-slate-100">
+                    <div class="bg-orange-100 text-orange-600 p-2 rounded-lg font-bold text-xs w-36 text-center shrink-0 uppercase tracking-tighter">08h Hàng ngày</div>
+                    <p class="text-slate-700 text-sm font-medium">Nhắc KTV danh sách khách hàng cần in máng.</p>
+                </div>
+                <div class="flex items-center gap-4 bg-white p-4 rounded-xl shadow-sm border border-slate-100">
+                    <div class="bg-orange-100 text-orange-600 p-2 rounded-lg font-bold text-xs w-36 text-center shrink-0 uppercase tracking-tighter">09h Hàng ngày</div>
+                    <p class="text-slate-700 text-sm font-medium">Nhắc Bác sĩ set máng nếu chưa hoàn thành.</p>
+                </div>
+                <div class="flex items-center gap-4 bg-white p-4 rounded-xl shadow-sm border border-slate-100">
+                    <div class="bg-orange-100 text-orange-600 p-2 rounded-lg font-bold text-xs w-36 text-center shrink-0 uppercase tracking-tighter">11h Hàng ngày</div>
+                    <p class="text-slate-700 text-sm font-medium">Gửi danh sách khách sắp đến lịch hẹn cho Điều dưỡng.</p>
+                </div>
+                <div class="flex items-center gap-4 bg-white p-4 rounded-xl shadow-sm border border-slate-100">
+                    <div class="bg-blue-100 text-blue-600 p-2 rounded-lg font-bold text-xs w-36 text-center shrink-0 uppercase tracking-tighter">Tức thời</div>
+                    <p class="text-slate-700 text-sm font-medium">Thông báo cho KTV/Bác sĩ/Điều dưỡng ngay khi người trước hoàn thành bước.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="summary" class="tab-content">
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 text-center">
+                <h2 class="text-2xl font-bold text-slate-800 mb-10 underline decoration-blue-500 underline-offset-8">Tóm tắt Luồng chính</h2>
+                
+                <div class="flex flex-col md:flex-row items-center justify-center gap-4 max-w-4xl mx-auto">
+                    <div class="p-4 bg-blue-50 rounded-xl border border-blue-200 w-full md:w-48 text-xs font-bold text-blue-800 shadow-sm uppercase tracking-tighter">
+                        Nhập liệu & Hẹn lịch <br>(Điều dưỡng)
+                    </div>
+                    <i class="fa-solid fa-chevron-right hidden md:block text-slate-300"></i>
+                    <i class="fa-solid fa-chevron-down md:hidden text-slate-300"></i>
+                    <div class="p-4 bg-purple-50 rounded-xl border border-purple-200 w-full md:w-48 text-xs font-bold text-purple-800 shadow-sm uppercase tracking-tighter">
+                        Chuẩn bị mẫu <br>(KTV)
+                    </div>
+                    <i class="fa-solid fa-chevron-right hidden md:block text-slate-300"></i>
+                    <i class="fa-solid fa-chevron-down md:hidden text-slate-300"></i>
+                    <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-200 w-full md:w-48 text-xs font-bold text-emerald-800 shadow-sm uppercase tracking-tighter">
+                        Set máng <br>(Bác sĩ)
+                    </div>
+                    <i class="fa-solid fa-chevron-right hidden md:block text-slate-300"></i>
+                    <i class="fa-solid fa-chevron-down md:hidden text-slate-300"></i>
+                    <div class="p-4 bg-slate-100 rounded-xl border border-slate-300 w-full md:w-48 text-xs font-bold text-slate-800 shadow-sm uppercase tracking-tighter">
+                        In & Gọi khách <br>(KTV + ĐD)
+                    </div>
+                </div>
+
+                <div class="mt-12 p-6 bg-slate-900 text-white rounded-2xl inline-block max-w-lg text-left">
+                    <h4 class="font-bold mb-3 flex items-center gap-2 text-blue-400 uppercase text-sm">
+                        <i class="fa-solid fa-circle-exclamation"></i> Lưu ý quan trọng
+                    </h4>
+                    <ul class="text-sm space-y-2 opacity-90 leading-relaxed font-light italic">
+                        <li>• Tuyệt đối không để trống các trường BS phụ trách, KTV.</li>
+                        <li>• Cập nhật trạng thái ngay sau khi hoàn thành bước của mình.</li>
+                        <li>• Luôn theo dõi thông báo từ hệ thống trên app.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="fixed bottom-0 left-0 right-0 bg-white/80 backdrop-blur-md border-t border-slate-100 p-4 text-center">
+        <p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest">© 2026 Techlign System Management • Quy trình chuẩn hóa v1.0</p>
+    </footer>
+
+    <script>
+        function switchTab(tabId) {
+            // Hide all contents
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected content
+            document.getElementById(tabId).classList.add('active');
+            
+            // Update buttons styling
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-blue-600', 'text-white', 'shadow-md');
+                btn.classList.add('text-slate-500', 'hover:bg-slate-100');
+            });
+            
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.classList.remove('text-slate-500', 'hover:bg-slate-100');
+            activeBtn.classList.add('bg-blue-600', 'text-white', 'shadow-md');
+        }
+    </script>
+</body>
+</html>
